@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORESTHOUSE — Art Car</title>
+    <meta name="description" content="FORESTHOUSE is a two-story mobile art installation featuring cutting-edge sound, lighting, and laser systems. Available for events and festivals.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #999999;
+            --text-muted: #666666;
+            --accent-red: #e63946;
+            --accent-orange: #f4845f;
+            --accent-yellow: #f7b731;
+            --accent-green: #7bc67e;
+            --accent-teal: #2ec4b6;
+            --accent-blue: #48cae4;
+            --gradient-rainbow: linear-gradient(90deg, #e63946, #f4845f, #f7b731, #7bc67e, #2ec4b6, #48cae4);
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --nav-height: 80px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        /* ========== NAVIGATION ========== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 48px;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .nav-logo {
+            font-size: 18px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--text-primary); }
+
+        .nav-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-social a {
+            color: var(--text-muted);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .nav-social a:hover { color: var(--text-primary); }
+
+        /* Mobile hamburger */
+        .nav-toggle { display: none; cursor: pointer; }
+        .nav-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 0 48px 80px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.1) 40%, rgba(10,10,10,0.7) 80%, rgba(10,10,10,1) 100%),
+                url('images/hero.jpg') center/cover no-repeat;
+            z-index: -1;
+        }
+
+        /* Placeholder gradient when no hero image */
+        .hero-bg--placeholder {
+            background:
+                linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.1) 40%, rgba(10,10,10,0.7) 80%, rgba(10,10,10,1) 100%),
+                linear-gradient(135deg, #1a0a2e 0%, #16213e 30%, #0f3460 60%, #1a1a2e 100%);
+        }
+
+        .hero-content { max-width: 900px; }
+
+        .hero-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 0.95;
+            margin-bottom: 24px;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            max-width: 560px;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 16px 40px;
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .hero-cta:hover {
+            background: var(--accent-teal);
+            color: var(--bg-primary);
+        }
+
+        /* Rainbow accent line */
+        .rainbow-line {
+            height: 3px;
+            background: var(--gradient-rainbow);
+        }
+
+        /* ========== SECTIONS ========== */
+        section {
+            padding: 120px 48px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 5vw, 56px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        /* ========== INTRO / WHAT IS FORESTHOUSE ========== */
+        .intro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .intro-text p {
+            font-size: 17px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .intro-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-content: center;
+        }
+
+        .stat {
+            padding: 32px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: var(--gradient-rainbow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        /* ========== SPECS PREVIEW ========== */
+        .specs-preview {
+            background: var(--bg-secondary);
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 48px auto 0;
+        }
+
+        .spec-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: border-color 0.3s ease;
+        }
+
+        .spec-card:hover {
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .spec-card h3 {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .spec-card p {
+            font-size: 15px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .spec-card .spec-highlight {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        /* ========== GALLERY PREVIEW ========== */
+        .gallery-preview {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 48px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: var(--bg-card);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta-section {
+            text-align: center;
+            padding: 160px 48px;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(36px, 6vw, 72px);
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1;
+            margin-bottom: 24px;
+        }
+
+        .cta-section p {
+            font-size: 17px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            max-width: 480px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            padding: 60px 48px 40px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover { color: var(--text-primary); }
+
+        .footer-copyright {
+            text-align: center;
+            margin-top: 60px;
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 968px) {
+            nav { padding: 0 24px; }
+            .nav-links { display: none; }
+            .nav-social { display: none; }
+            .nav-toggle { display: block; }
+
+            /* Mobile nav open state */
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: var(--nav-height);
+                left: 0;
+                right: 0;
+                background: rgba(10, 10, 10, 0.95);
+                backdrop-filter: blur(20px);
+                padding: 32px 24px;
+                gap: 24px;
+                border-bottom: 1px solid rgba(255,255,255,0.06);
+            }
+
+            section { padding: 80px 24px; }
+            .hero { padding: 0 24px 60px; }
+
+            .intro {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 24px;
+                text-align: center;
+            }
+
+            .footer-links { flex-wrap: wrap; justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            .intro-stats {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="index.html" class="nav-logo">Foresthouse</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="about.html">About</a></li>
+            <li><a href="specs.html">Specs</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-social">
+            <a href="https://instagram.com/foresthouse" target="_blank">IG</a>
+            <a href="https://facebook.com/foresthouse" target="_blank">FB</a>
+            <a href="https://soundcloud.com/foresthouse" target="_blank">SC</a>
+        </div>
+        <div class="nav-toggle" id="navToggle" onclick="document.getElementById('navLinks').classList.toggle('active')">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg hero-bg--placeholder"></div>
+        <div class="hero-content">
+            <p class="hero-label">[ Mobile Art Installation ]</p>
+            <h1>FOREST<br>HOUSE</h1>
+            <p class="hero-description">A two-story immersive art car featuring cutting-edge sound, 30,000 LEDs, and 10 Class 4 lasers. Built for festivals, engineered for awe.</p>
+            <a href="contact.html" class="hero-cta">Book Forest House</a>
+        </div>
+    </section>
+
+    <!-- Rainbow accent -->
+    <div class="rainbow-line"></div>
+
+    <!-- INTRO -->
+    <section>
+        <div class="intro">
+            <div class="intro-text">
+                <p class="section-label">[ What is Foresthouse ]</p>
+                <h2 class="section-title">Born at<br>Black Rock City</h2>
+                <p>The FORESTHOUSE Art Car is a two-story mobile art installation designed to deliver an immersive experience with cutting-edge sound and lighting systems.</p>
+                <p>Built for versatility, it serves as a platform for artistic expression, musical performances, and community engagement. Engineered for performance, safety, and sustainability, it is an ideal centerpiece for large-scale events and unique installations.</p>
+            </div>
+            <div class="intro-stats">
+                <div class="stat">
+                    <div class="stat-number">25ft</div>
+                    <div class="stat-label">Height</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">36ft</div>
+                    <div class="stat-label">Length</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">30K</div>
+                    <div class="stat-label">Full-Color LEDs</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">10</div>
+                    <div class="stat-label">Class 4 Lasers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECS PREVIEW -->
+    <section class="specs-preview">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <p class="section-label">[ Technical Specifications ]</p>
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 8px;">
+                <h2 class="section-title">Built to<br>Perform</h2>
+                <a href="specs.html" style="font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--text-muted); padding-bottom: 2px; transition: color 0.3s;">Full Specs →</a>
+            </div>
+        </div>
+        <div class="specs-grid">
+            <div class="spec-card">
+                <h3>Sound System</h3>
+                <p class="spec-highlight">6 Amplifiers</p>
+                <p>Bias Q3+ and Q5 amps driving Nexus, Stasys, and Venu speakers. Allen & Heath AHM-32 processor with ArmoniaPlus system design.</p>
+            </div>
+            <div class="spec-card">
+                <h3>Lighting</h3>
+                <p class="spec-highlight">30,000 LEDs</p>
+                <p>Full-color dynamic tree lighting effects with accent lighting. 10 Unity Elite 10 Pro lasers with integrated E-stop safety system.</p>
+            </div>
+            <div class="spec-card">
+                <h3>Vehicle</h3>
+                <p class="spec-highlight">25,010 lbs</p>
+                <p>2000 Bluebird School Bus chassis. Cummins 6BT 5.9L diesel. 36ft × 15ft × 25ft. Generac 30kW diesel generator. BigFoot hydraulic leveling.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY PREVIEW -->
+    <section>
+        <div class="gallery-preview">
+            <div class="gallery-preview-header">
+                <div>
+                    <p class="section-label">[ Gallery ]</p>
+                    <h2 class="section-title">See It Live</h2>
+                </div>
+                <a href="gallery.html" style="font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--text-muted); padding-bottom: 2px;">View All →</a>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item gallery-placeholder">[ Photo 1 ]</div>
+                <div class="gallery-item gallery-placeholder">[ Photo 2 ]</div>
+                <div class="gallery-item gallery-placeholder">[ Photo 3 ]</div>
+                <div class="gallery-item gallery-placeholder">[ Photo 4 ]</div>
+                <div class="gallery-item gallery-placeholder">[ Photo 5 ]</div>
+                <div class="gallery-item gallery-placeholder">[ Photo 6 ]</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="rainbow-line"></div>
+    <section class="cta-section">
+        <p class="section-label">[ Rentals & Events ]</p>
+        <h2>Bring Foresthouse<br>To Your Event</h2>
+        <p>Full build-out, breakdown, and technical support included. $2M liability coverage. We handle everything.</p>
+        <a href="contact.html" class="hero-cta">Get In Touch</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <span class="footer-logo">Foresthouse</span>
+            <ul class="footer-links">
+                <li><a href="about.html">About</a></li>
+                <li><a href="specs.html">Specs</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <p class="footer-copyright">&copy; 2026 ForestHouse. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
